@@ -38,9 +38,12 @@
               ><i class="bi bi-house"></i> Home</router-link
             >
           </li>
-          <li class="nav-item"></li>
           <li class="nav-item">
-            <a class="nav-link px-3" href="#">Blog</a>
+            <router-link class="nav-link active px-3" to="/cart"
+              ><i class="bi bi-cart-plus"></i> Cart ({{
+                cartStore.cartItems?.length
+              }})</router-link
+            >
           </li>
           <li class="nav-item dropdown">
             <a
@@ -102,6 +105,9 @@
 </template>
 
 <script setup>
+import { useCartStore } from "@/stores/useCartStore";
+
+const cartStore = useCartStore();
 </script>
 
 <style scoped>

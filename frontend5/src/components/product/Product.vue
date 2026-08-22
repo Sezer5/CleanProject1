@@ -42,8 +42,19 @@
                     height: '30px',
                     borderRadius: '30px',
                     marginRight: '10px',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    color: 'white',
                   }"
-                ></div>
+                  @click="data.chosenColor = color.name"
+                >
+                  <i
+                    class="bi bi-check-lg"
+                    v-if="data.chosenColor === color.name"
+                  ></i>
+                </div>
               </div>
             </div>
 
@@ -53,9 +64,15 @@
               </div>
               <div class="sizeHolderBody">
                 <span
-                  class="bg-light badge text-dark border"
+                  :class="
+                    data.chosenSize === size.name
+                      ? 'bg-dark badge text-white* border'
+                      : 'bg-light badge text-dark border'
+                  "
                   v-for="size in useProduct.productDetail?.sizes"
                   :key="size.id"
+                  style="cursor: pointer"
+                  @click="data.chosenSize = size.name"
                   >{{ size.name }}</span
                 >
               </div>
@@ -67,12 +84,29 @@
               type="number"
               class="form-control"
               id="quantity"
-              value="1"
+              v-model="data.chosenQty"
               min="1"
+              :max="useProduct.productDetail?.quantity"
               style="width: 80px"
             />
           </div>
-          <button class="btn btn-primary btn-lg mb-3 me-2">
+          <button
+            class="btn btn-primary btn-lg mb-3 me-2"
+            :disabled="!data.chosenColor || !data.chosenSize"
+            @click="
+              cartStore.addToCart({
+                ref: makeUniqueId(10),
+                product_id: useProduct.productDetail?.id,
+                name: useProduct.productDetail?.name,
+                maxQty: useProduct.productDetail?.quantity,
+                Qty: data.chosenQty,
+                color: data.chosenColor,
+                size: data.chosenSize,
+                price: useProduct.productDetail?.price,
+                thumbnail: useProduct.productDetail?.thumbnail,
+              })
+            "
+          >
             <i class="bi bi-cart-plus"></i> Add to Cart
           </button>
           <button class="btn btn-outline-secondary btn-lg mb-3">
@@ -97,12 +131,21 @@
 import { useRoute } from "vue-router";
 import Spinner from "../layouts/Spinner.vue";
 import { useProductStore } from "@/stores/useProductStore";
-import { onMounted } from "vue";
-import { BASE_URL } from "@/helpers/config";
+import { onMounted, reactive } from "vue";
+import { BASE_URL, makeUniqueId } from "@/helpers/config";
+import { useCartStore } from "@/stores/useCartStore.js";
 
 const term = useRoute().params.slug;
 
 const useProduct = useProductStore();
+
+const data = reactive({
+  chosenColor: null,
+  chosenColor: null,
+  chosenQty: 1,
+});
+
+const cartStore = useCartStore();
 
 onMounted(() => {
   useProduct.fetchProductDetail(term);
