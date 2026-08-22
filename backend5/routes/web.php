@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\ColorController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\SizeController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('admin/login', [AdminController::class, "login"])->name('admin.login');
@@ -10,4 +13,8 @@ Route::middleware(['role:admin'])->prefix('admin')->name('admin.')->group(functi
 
     Route::get('index', [AdminController::class, "index"])->name('index');
     Route::get('logout', [AdminController::class, "logout"])->name('logout');
+
+    Route::resource('color', ColorController::class);
+    Route::resource('size', SizeController::class);
+    Route::resource('product', ProductController::class);
 });
