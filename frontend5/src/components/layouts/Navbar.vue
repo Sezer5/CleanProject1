@@ -93,10 +93,12 @@
           <a
             href="#"
             class="btn btn-outline-light btn-sm rounded-pill px-3 me-1"
-            >Giriş Yap</a
+            >Login</a
           >
-          <a href="#" class="btn btn-primary btn-sm rounded-pill px-3"
-            >Kayıt Ol</a
+          <router-link
+            to="/register"
+            class="btn btn-primary btn-sm rounded-pill px-3"
+            >Register</router-link
           >
         </div>
       </div>

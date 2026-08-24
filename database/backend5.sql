@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Anamakine: 127.0.0.1
--- Üretim Zamanı: 21 Ağu 2026, 11:01:23
+-- Üretim Zamanı: 24 Ağu 2026, 13:16:09
 -- Sunucu sürümü: 10.4.32-MariaDB
 -- PHP Sürümü: 8.3.30
 
@@ -367,6 +367,9 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
+('bM63LiANDB7Vv7tONAlqjvDw9tmbdL9BOjl38Jhw', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJacVlKTjZDa3pJV0VVZTFNWGg1RlE4Ykd6cnZpVkswWHJjcUNpV2ltIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9hZG1pblwvaW5kZXgiLCJyb3V0ZSI6ImFkbWluLmluZGV4In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjF9', 1787552702),
+('ivVQTcjcQokrKc3srApGREYZ2mdZpQZmPyhU4E15', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJXbWhyU1plbUI3M0FLY01QTXNxYTh4cTU3b002VHA2VXJWSzd1NmpmIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2FkbWluXC9sb2dpbiIsInJvdXRlIjoiYWRtaW4ubG9naW4ifX0=', 1787567675),
+('Nh4tHYkcXqwKcpbpS4OD7Or7o72NNLVrIihihzDQ', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJHNXNPaTdxUERHRVNFNHRHVlFtNDVyd3N5SG93Ym5sM1VoNExCMXhPIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9hZG1pblwvaW5kZXgiLCJyb3V0ZSI6ImFkbWluLmluZGV4In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjF9', 1787574635),
 ('PePpumnPBoefOAbzoULq83AsRuUvSoTq8ZxSJ02d', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiI4SndrcENQUzlhcDZueTdpWmxsdWl5cjkwbFRBTVpDeTZVaFpsVFlXIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9hZG1pblwvcHJvZHVjdCIsInJvdXRlIjoiYWRtaW4ucHJvZHVjdC5pbmRleCJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX0sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoxfQ==', 1787310027);
 
 -- --------------------------------------------------------
@@ -407,10 +410,10 @@ CREATE TABLE `users` (
   `id` bigint(20) UNSIGNED NOT NULL,
   `name` varchar(255) NOT NULL,
   `email` varchar(255) NOT NULL,
-  `address` varchar(255) NOT NULL,
-  `country` varchar(255) NOT NULL,
-  `zip_code` varchar(255) NOT NULL,
-  `profile_image` varchar(255) NOT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `country` varchar(255) DEFAULT NULL,
+  `zip_code` varchar(255) DEFAULT NULL,
+  `profile_image` varchar(255) DEFAULT NULL,
   `profile_completed` varchar(255) NOT NULL DEFAULT '0',
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(255) NOT NULL,
@@ -424,7 +427,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `address`, `country`, `zip_code`, `profile_image`, `profile_completed`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Adam Johnson', 'admin@email.com', '3451 Pine Rd', 'Turkey', '37837', '', '0', NULL, '$2y$12$1pftaDWwI.xIKhXwJOR6G.YaqsoUjPgtG4OPKUrWfEqPd7D5wn4E.', NULL, NULL, '2026-08-21 03:35:34');
+(1, 'Adam Johnson', 'admin@email.com', '3451 Pine Rd', 'Turkey', '37837', '', '0', NULL, '$2y$12$1pftaDWwI.xIKhXwJOR6G.YaqsoUjPgtG4OPKUrWfEqPd7D5wn4E.', NULL, NULL, '2026-08-21 03:35:34'),
+(2, 'Sezer Ünalmış', 'unalmissezer@gmail.com', NULL, NULL, NULL, NULL, '0', NULL, '$2y$12$1CYBUeSv2W9Q2ABCBuD42.qyxWz9VuAYnS6EmbeweDMNTm7BCgqDe', NULL, '2026-08-24 09:57:56', '2026-08-24 09:57:56');
 
 --
 -- Dökümü yapılmış tablolar için indeksler
@@ -608,7 +612,7 @@ ALTER TABLE `sizes`
 -- Tablo için AUTO_INCREMENT değeri `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Dökümü yapılmış tablolar için kısıtlamalar
